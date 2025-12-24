@@ -1,26 +1,334 @@
-@import "tailwindcss";
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Tailwind CSS directives - IDE warnings for @tailwind and @apply are expected and harmless */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Official Chili's Brand Colors */
+    --chilis-red: #EE2722;
+    --chilis-red-dark: #C4162E;
+    --chilis-green: #2E7D32;
+    --chilis-black: #1A1A1A;
+    --chilis-white: #FFFFFF;
+    --chilis-gray: #9CA3AF;
+    --chilis-gray-light: #E5E5E5;
+
+    /* Background Colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 100% 40%;
+    --radius: 0.5rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    border-color: rgb(229 231 235);
+  }
+
+  body {
+    @apply bg-white text-gray-900;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-weight: 700;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl lg:text-4xl font-bold;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl lg:text-3xl font-semibold;
+  }
+
+  h5 {
+    @apply text-lg md:text-xl lg:text-2xl font-semibold;
+  }
+
+  h6 {
+    @apply text-base md:text-lg lg:text-xl font-semibold;
+  }
+}
+
+@layer components {
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-in-out;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-[var(--chilis-red)] text-white hover:bg-[var(--chilis-dark-red)];
+    @apply shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+    @apply focus:ring-[var(--chilis-red)];
+  }
+
+  .btn-secondary {
+    @apply bg-white text-[var(--chilis-red)] border-2 border-[var(--chilis-red)];
+    @apply hover:bg-[var(--chilis-red)] hover:text-white;
+    @apply shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-[var(--chilis-red)] border-2 border-[var(--chilis-red)];
+    @apply hover:bg-[var(--chilis-red)] hover:text-white;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300;
+    @apply hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .card-menu-item {
+    @apply card cursor-pointer;
+  }
+
+  .card-menu-item img {
+    @apply transform transition-transform duration-500 group-hover:scale-110;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section */
+  .section {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    @apply relative min-h-[70vh] flex items-center justify-center;
+    @apply bg-gradient-to-br from-[var(--chilis-dark-red)] via-[var(--chilis-red)] to-[var(--chilis-light-red)];
+  }
+
+  .hero-overlay {
+    @apply absolute inset-0 bg-black/50;
+  }
+
+  .hero-content {
+    @apply relative z-10 text-center text-white px-4;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-[var(--chilis-red)] to-[var(--chilis-light-red)];
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* Image Wrapper */
+  .image-wrapper {
+    @apply relative overflow-hidden rounded-lg;
+  }
+
+  /* Price Badge */
+  .price-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full;
+    @apply bg-gradient-to-r from-[var(--chilis-red)] to-[var(--chilis-dark-red)];
+    @apply text-white font-semibold text-sm;
+  }
+
+  /* Calories Badge */
+  .calories-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full;
+    @apply bg-gray-100 text-gray-700 font-medium text-sm;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full px-4 py-3 rounded-lg border-2 border-gray-200;
+    @apply focus:border-[var(--chilis-red)] focus:ring-2 focus:ring-[var(--chilis-red)] focus:ring-opacity-20;
+    @apply transition-all duration-200 outline-none;
+  }
+
+  /* Textarea */
+  .textarea {
+    @apply input resize-none;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply text-gray-700 hover:text-[var(--chilis-red)] font-medium;
+    @apply transition-colors duration-200 relative;
+    @apply after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5;
+    @apply after:bg-[var(--chilis-red)] after:transition-all after:duration-300;
+    @apply hover:after:w-full;
+  }
+
+  .nav-link-active {
+    @apply text-[var(--chilis-red)];
+    @apply after:w-full;
+  }
+
+  /* Category Pills */
+  .category-pill {
+    @apply px-4 py-2 rounded-full border-2 border-gray-200;
+    @apply cursor-pointer transition-all duration-200;
+    @apply hover:border-[var(--chilis-red)] hover:bg-[var(--chilis-cream)];
+  }
+
+  .category-pill-active {
+    @apply border-[var(--chilis-red)] bg-[var(--chilis-red)] text-white;
+  }
+
+  /* Search Box */
+  .search-box {
+    @apply relative;
+  }
+
+  .search-box input {
+    @apply input pl-12;
+  }
+
+  .search-box-icon {
+    @apply absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400;
+  }
+
+  /* Coupon Card */
+  .coupon-card {
+    @apply card border-2 border-dashed border-[var(--chilis-red)];
+    @apply bg-gradient-to-br from-white to-[var(--chilis-cream)];
+  }
+
+  /* Nutrition Table */
+  .nutrition-table {
+    @apply w-full border-collapse;
+  }
+
+  .nutrition-table th {
+    @apply bg-gray-100 px-4 py-2 text-left font-semibold;
+  }
+
+  .nutrition-table td {
+    @apply border-t px-4 py-2;
+  }
+
+  /* Blog Card */
+  .blog-card {
+    @apply card;
+  }
+
+  .blog-card-image {
+    @apply aspect-video object-cover;
+  }
+
+  /* Footer */
+  .footer {
+    @apply bg-[var(--chilis-brown)] text-white;
+  }
+
+  .footer-link {
+    @apply text-gray-300 hover:text-white transition-colors duration-200;
+  }
+
+  /* Loading Spinner */
+  .spinner {
+    @apply animate-spin rounded-full border-4 border-gray-200;
+    @apply border-t-[var(--chilis-red)];
+  }
+}
+
+@layer utilities {
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.5s ease-out;
+  }
+
+  .animate-scale-up {
+    animation: scaleUp 0.3s ease-out;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  /* Text Shadow */
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
